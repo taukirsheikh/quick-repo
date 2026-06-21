@@ -1,0 +1,126 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "search-repo",
+  "title": "Search Repo",
+  "description": "Search recent projects, workspaces and local git repos across Cursor / VS Code / Windsurf and open them in any configured IDE.",
+  "icon": "extension-icon.png",
+  "author": "taukirsheikh",
+  "categories": ["Developer Tools", "Productivity"],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "search",
+      "title": "Search Dev Projects",
+      "description": "Search recent projects across IDEs and local repos, open in any configured IDE.",
+      "mode": "view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "scanPath",
+      "type": "textfield",
+      "title": "Path to scan for Git Repos",
+      "default": "/Applications/dev,~/dev,~/code",
+      "required": false,
+      "description": "Comma-separated list of root directories. Use ~ for home."
+    },
+    {
+      "name": "maxDepth",
+      "type": "dropdown",
+      "title": "Max scan depth",
+      "required": false,
+      "default": "3",
+      "description": "How many directory levels deep to scan for .git repos.",
+      "data": [
+        { "title": "1", "value": "1" },
+        { "title": "2", "value": "2" },
+        { "title": "3", "value": "3" },
+        { "title": "4", "value": "4" },
+        { "title": "5", "value": "5" },
+        { "title": "6", "value": "6" },
+        { "title": "8", "value": "8" },
+        { "title": "10", "value": "10" }
+      ]
+    },
+    {
+      "name": "includeSubmodules",
+      "type": "checkbox",
+      "title": "Scan options",
+      "label": "Include submodules",
+      "required": false,
+      "default": false,
+      "description": "If unchecked, scan stops descending once it finds a .git directory (treats the repo as a leaf)."
+    },
+    {
+      "name": "searchBy",
+      "type": "dropdown",
+      "title": "Search by",
+      "required": false,
+      "default": "name",
+      "description": "Which fields the Raycast fuzzy search matches against.",
+      "data": [
+        { "title": "Name", "value": "name" },
+        { "title": "Path", "value": "path" },
+        { "title": "Name & Path", "value": "both" }
+      ]
+    },
+    {
+      "name": "primaryIde",
+      "type": "appPicker",
+      "title": "Open with (required), shortcut: ↵",
+      "required": true,
+      "default": "com.todesktop.230313mzl4w4u92",
+      "description": "Default IDE — bound to Enter."
+    },
+    {
+      "name": "secondaryIde",
+      "type": "appPicker",
+      "title": "Second IDE, shortcut: ⌘↵",
+      "required": false,
+      "description": "Optional second IDE."
+    },
+    {
+      "name": "tertiaryIde",
+      "type": "appPicker",
+      "title": "Third IDE, shortcut: ⌘⇧↵",
+      "required": false,
+      "description": "Optional third IDE."
+    },
+    {
+      "name": "quaternaryIde",
+      "type": "appPicker",
+      "title": "Fourth IDE, shortcut: ⌥↵",
+      "required": false,
+      "description": "Optional fourth IDE."
+    },
+    {
+      "name": "terminalApp",
+      "type": "appPicker",
+      "default": "com.apple.Terminal",
+      "required": false,
+      "title": "Terminal app, shortcut: ⌘⇧T",
+      "description": "Terminal app used by the Open in Terminal action."
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.83.1",
+    "@raycast/utils": "^1.17.0",
+    "tildify": "^3.0.0"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "1.0.5",
+    "@types/node": "20.12.7",
+    "@types/react": "18.2.79",
+    "eslint": "^8.57.1",
+    "prettier": "^2.8.8",
+    "typescript": "^5.6.2"
+  },
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "publish": "npx @raycast/api@latest publish"
+  },
+  "platforms": ["macOS"]
+}
